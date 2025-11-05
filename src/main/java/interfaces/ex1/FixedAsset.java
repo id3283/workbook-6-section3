@@ -1,6 +1,6 @@
 package interfaces.ex1;
 
-public class FixedAsset extends Asset{
+abstract public class FixedAsset implements Valuable {
     String name;
     double marketValue;
 
@@ -13,7 +13,10 @@ public class FixedAsset extends Asset{
         return name;
     }
 
-    public double getValue() {
-        return this.marketValue;
+    abstract public double getValue();
+
+    @Override
+    public String toString() {
+        return super.toString() + " value: " + this.getValue();
     }
 }

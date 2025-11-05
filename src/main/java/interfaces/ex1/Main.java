@@ -1,19 +1,28 @@
 package interfaces.ex1;
 
+import java.util.Collections;
+
 public class Main {
 
     public static void main(String[] args) {
-        FixedAsset house = new House("flat", 500_000, 200);
-        Jewelry bracelet = new Jewelry("bracelet", 500);
-        BankAccount bankAccount = new BankAccount();
-        bankAccount.deposit(100);
+
+
+        Jewelry ring = new Jewelry("diamond ring", 5);
+
+        BankAccount checkingAccount = new BankAccount("Checking Account");
+        checkingAccount.deposit(1_000_000);
+
+        Sailboat boat = new Sailboat(1000);
 
         Portfolio portfolio = new Portfolio();
+        portfolio.addSomethingOfValue(ring);
+        portfolio.addSomethingOfValue(checkingAccount);
+        portfolio.addSomethingOfValue(boat);
 
-        portfolio.addAsset(house);
-        portfolio.addAsset(bracelet);
-        portfolio.addAsset(bankAccount);
+        Valuable mostValuableThing = portfolio.getMostValuable();
+        System.out.println(mostValuableThing);
 
-        System.out.println(portfolio.getValue());
+        Valuable leastValuableThing = portfolio.getLeastValuable();
+        System.out.println(mostValuableThing);
     }
 }

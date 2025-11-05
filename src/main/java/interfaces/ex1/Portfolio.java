@@ -1,23 +1,46 @@
 package interfaces.ex1;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class Portfolio {
 
-    private ArrayList<Asset> assets = new ArrayList<>();
+    private ArrayList<Valuable> valuables = new ArrayList<Valuable>();
 
-    public void addAsset(Asset asset) {
-        this.assets.add(asset);
+    public void addSomethingOfValue(Valuable valuable) {
+        this.valuables.add(valuable);
     }
 
     double getValue() {
         double value = 0;
 
-        for (Asset a: assets) {
+        for (Valuable a : valuables) {
             value += a.getValue();
         }
-
         return value;
     }
+
+
+    Valuable getLeastValuable() {
+        Collections.sort(valuables);
+        return valuables.get(valuables.size()-1);
+    }
+
+    Valuable getMostValuable() {
+
+        Valuable mostValueThing  = valuables.get(0);
+        for (Valuable currentThing: valuables) {
+
+            if (currentThing.getValue() > mostValueThing.getValue()) {
+                mostValueThing = currentThing;
+            }
+        }
+
+        return mostValueThing;
+    }
+
+
 
 }

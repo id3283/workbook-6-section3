@@ -1,6 +1,6 @@
 package interfaces.ex1;
 
-public class LiquidAsset extends Asset{
+public class LiquidAsset implements Valuable{
     String name;
     private double balance = 0;
 
@@ -12,7 +12,7 @@ public class LiquidAsset extends Asset{
         this.balance -= amount;
     }
 
-    double getValue() {
+    public double getValue() {
         return this.balance;
     }
 }

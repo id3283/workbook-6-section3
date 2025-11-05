@@ -1,6 +1,6 @@
 package interfaces.ex1;
 
-public class House extends FixedAsset{
+public class House extends FixedAsset {
     int squareFeet;
 
     public House(String name, double marketValue) {
@@ -11,7 +11,7 @@ public class House extends FixedAsset{
         this.squareFeet = sqft;
     }
 
-
+    //how
     @Override
     public double getValue() {
         return this.squareFeet * 200;
