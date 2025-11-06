@@ -25,11 +25,12 @@ public class Portfolio {
 
     Valuable getLeastValuable() {
         Collections.sort(valuables);
-        return valuables.get(valuables.size()-1);
+
+        int lastIndex = valuables.size() - 1;
+        return valuables.get(lastIndex);
     }
 
     Valuable getMostValuable() {
-
         Valuable mostValueThing  = valuables.get(0);
         for (Valuable currentThing: valuables) {
 
@@ -37,10 +38,6 @@ public class Portfolio {
                 mostValueThing = currentThing;
             }
         }
-
         return mostValueThing;
     }
-
-
-
 }

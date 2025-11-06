@@ -8,12 +8,11 @@ public interface Valuable extends Comparable<Valuable> {
     @Override
     default int compareTo(Valuable that) {
         if(this.getValue() > that.getValue()) {
-            return 1;
+            return -1;
         }
         if(this.getValue() < that.getValue() ) {
-            return -1;
+            return 1;
         }
         return 0;
     }
-
 }
